@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Despensa — Gerenciador de compras e despensa
 
-## Getting Started
+Aplicação web para registrar compras (QR do cupom fiscal + código de barras dos produtos) e controlar o estoque da despensa, com alertas de quantidade mínima e validade.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS 4 + componentes no estilo shadcn
+- Supabase (Auth + PostgreSQL)
+- Leitura de códigos via câmera (`html5-qrcode`)
+
+## Configuração
+
+### 1. Supabase
+
+1. Crie um projeto no [Supabase](https://supabase.com).
+2. Em **Authentication → Users**, crie um usuário (e-mail + senha) para login.
+3. No **SQL Editor**, execute o arquivo `supabase/schema.sql`.
+4. Copie a URL e a chave `anon` do projeto.
+
+### 2. Variáveis de ambiente
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Rodar localmente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Abra [http://localhost:3000](http://localhost:3000) e entre com o usuário criado no Supabase.
 
-To learn more about Next.js, take a look at the following resources:
+## Funcionalidades (v1)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Área | Descrição |
+|------|-----------|
+| **Nova compra** | Escaneia QR da NFC-e e códigos de barras; ao salvar, atualiza lotes na despensa |
+| **Compras** | Histórico de compras registradas |
+| **Despensa** | Estoque por produto, alertas de mínimo e validade; ajuste manual (+/−) |
+| **Produtos** | Editar nome, categoria, unidade e quantidade mínima |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Paleta
 
-## Deploy on Vercel
+Identidade visual própria (âmbar/ardósia), inspirada no layout com sidebar do projeto imobiliária, sem reutilizar as cores verdes da imobiliária.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## HTTPS e câmera
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O navegador só libera a câmera em contexto seguro (`https://` ou `localhost`). Em produção, use HTTPS.
+
+## Próximos passos sugeridos
+
+- Importar itens automaticamente a partir da consulta pública da NFC-e
+- App mobile / PWA
+- Lista de compras planejada
